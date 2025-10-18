@@ -1,0 +1,54 @@
+{
+  "accountCreationTests": [
+    {
+      "testName": "should create a new customer account successfully",
+      "description": "Standard successful account creation flow",
+      "userData": {
+        "firstName": "John",
+        "lastName": "Doe",
+        "email": "johndoe{{timestamp}}@example.com",
+        "password": "John@doe1",
+        "expectedResult": "success"
+      }
+    },
+    {
+      "testName": "should show validation errors for empty form submission",
+      "description": "Submit completely empty form to test required field validation",
+      "userData": {
+        "firstName": "",
+        "lastName": "",
+        "email": "",
+        "password": "",
+        "expectedResult": "validation_error"
+      }
+    },
+    {
+      "testName": "should show error for invalid email format",
+      "description": "Test with invalid email format",
+      "userData": {
+        "firstName": "Test",
+        "lastName": "User",
+        "email": "invalid-email-format",
+        "password": "ValidPassword123!",
+        "expectedResult": "validation_error"
+      }
+    },
+    {
+      "testName": "should show error for password mismatch",
+      "description": "Test with mismatched password confirmation",
+      "userData": {
+        "firstName": "Test",
+        "lastName": "User",
+        "email": "mismatch{{timestamp}}@example.com",
+        "password": "ValidPassword123!",
+        "confirmPassword": "DifferentPassword123!",
+        "expectedResult": "validation_error"
+      }
+    }
+  ],
+  "testConfig": {
+    "timeout": 30000,
+    "screenshotOnFailure": true,
+    "waitAfterSubmit": 3000
+  }
+}

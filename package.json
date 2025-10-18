@@ -1,0 +1,21 @@
+{
+  "name": "stampinup-playwright-tests",
+  "version": "1.0.0",
+  "description": "Automated tests for Stampin' Up! website",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:chrome": "playwright test --project=chromium",
+    "test:account": "playwright test tests/specs/account-creation.spec.js",
+    "test:profile": "playwright test tests/specs/profile-setup.spec.js",
+    "codegen": "playwright codegen https://www.stampinup.com",
+    "report": "playwright show-report reports/html-report",
+    "install-browsers": "playwright install"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "dotenv": "^16.3.1"
+  }
+}

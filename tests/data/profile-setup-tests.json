@@ -1,0 +1,99 @@
+{
+  "profileSetupTests": [
+    {
+      "testName": "should set up initial user profile with contact information and address",
+      "description": "Complete profile setup with contact info and first address",
+      "profileData": {
+        "firstName": "Johnny",
+        "lastName": "Doee",
+        "phone": "(763) 466-3476",
+        "preferredContact": "Email",
+        "birthdate": {
+          "year": "2006",
+          "month": "Jan",
+          "day": "3"
+        }
+      },
+      "addressData": {
+        "firstName": "Johnny",
+        "lastName": "Doee",
+        "addressLine1": "123 Main Street",
+        "addressLine2": "Apt 4B",
+        "city": "Chicago",
+        "state": "Alaska",
+        "postalCode": "55401",
+        "telephone": "(763) 466-3476",
+        "isShipping": true,
+        "isBilling": false
+      },
+      "expectedResult": "success"
+    },
+    {
+      "testName": "should validate required address fields",
+      "description": "Test address validation when required fields are missing",
+      "profileData": {
+        "firstName": "Test",
+        "lastName": "User",
+        "phone": "(555) 123-4567",
+        "preferredContact": "Phone Call",
+        "birthdate": {
+          "year": "1995",
+          "month": "Mar",
+          "day": "15"
+        }
+      },
+      "addressData": {
+        "firstName": "",
+        "lastName": "",
+        "addressLine1": "",
+        "city": "",
+        "state": "",
+        "postalCode": "",
+        "telephone": ""
+      },
+      "expectedResult": "validation_error"
+    },
+    {
+      "testName": "should set up profile with minimal required information",
+      "description": "Test with only required fields filled",
+      "profileData": {
+        "firstName": "Min",
+        "lastName": "Required",
+        "phone": "(555) 999-0000",
+        "preferredContact": "Text Message",
+        "birthdate": {
+          "year": "1990",
+          "month": "Dec",
+          "day": "25"
+        }
+      },
+      "addressData": {
+        "firstName": "Min",
+        "lastName": "Required",
+        "addressLine1": "456 Oak Street",
+        "city": "Springfield",
+        "state": "Alaska",
+        "postalCode": "12345",
+        "telephone": "(555) 999-0000",
+        "isShipping": true
+      },
+      "expectedResult": "success"
+    }
+  ],
+  "loginTestData": {
+    "invalidCredentials": {
+      "email": "wrong@email.com",
+      "password": "wrongpassword"
+    },
+    "emptyCredentials": {
+      "email": "",
+      "password": ""
+    }
+  },
+  "testConfig": {
+    "timeout": 30000,
+    "screenshotOnFailure": true,
+    "waitAfterSubmit": 2000,
+    "navigationTimeout": 15000
+  }
+}
